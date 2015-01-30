@@ -45,48 +45,55 @@ Kaazing uses gitflow for its version control and branching model.  To perform a 
 #### Performing a release from develop
 The following lists and describes the steps of releasing a component "widget" with version "1.0"
 
+
+Checkout locally and get relevant branches
 ```
-# Checkout locally and get relevant branches
 git clone https://github.com/kaazing/widget;
 cd widget;
 git checkout master; git checkout develop;
+```
 
-# Initialize git settings
+Initialize git settings
+```
 git flow init -d
+```
 
-# Start release process
+Start release process
+```
 git flow release start 1.0
+```
 
-# Set version number
+Set version number
+```
 mvn versions:set -DgenerateBackupPoms=false -DnewVersion=1.0
 git commit -a -m "Prepare release 1.0"
 # no merge version number commit to develop
 git checkout develop
 git merge -s ours release/1.0
 git commit
+```
 
-# For long lived release branches do the following
+For long lived release branches that are not going to be released to maven central ASAP do the following
+```
 git push origin develop
 git checkout release/1.0
 git push origin release/1.0
+```
 
-# Perform a release to staging repository
+Perform a release to staging repository
+```
 mvn clean deploy -U -Prelease
+```
 
-# Note, if the release fails you are more than welcome to make fixes on the release branch!  
-# Those changes will get merged back to develop after the release.  Then simply run the 
-# release again
+Note, if the release fails you are more than welcome to make fixes on the release branch! Those changes will get merged back to develop after the release.  Then simply run the release again
 
-# At this point there will be a staged repo in the [sonatype staging repository|https://oss.sonatype.org/#view-repositories] (credentials required)
-# Please confirm that it contains what is desired, if it does click "release" on the repo. 
-# If not click "drop".  
+At this point there will be a staged repo in the [sonatype staging repository|https://oss.sonatype.org/#view-repositories] (credentials required).  Please confirm that it contains what is desired, if it does click the "release" button on the repo.  If not click "drop". <strong> Note: clicking "release" on the sonatype repo is a one time thing and as soon as it is done the release branch must be closed!<strong> 
 
-# Note: clicking "release" on the sonatype repo is a one time thing.  As soon as that is 
-# done you must do the following which closes the release branch
+Closing the release branch
 
+```
 git push origin release/1.0
 git flow release finish -p 1.0
-
 ```
 
 
