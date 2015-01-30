@@ -11,7 +11,7 @@ Sonatype is intermediate repository and 3rd party on which releases are staged a
 
 ### Setting up your local environment
 
-1. Enable code signing on your local system as documented on [Sonatype](http://central.sonatype.org/pages/apache-maven.html#gpg-signed-components).  Specifically this involves [setting up and configuring GPG](http://central.sonatype.org/pages/working-with-pgp-signatures.html), and adding settings for it in settings.xml in a profile as shown below.
+1. Enable code signing on your local system as documented on [Sonatype](http://central.sonatype.org/pages/apache-maven.html#gpg-signed-components).  Specifically this involves [setting up and configuring GPG](http://central.sonatype.org/pages/working-with-pgp-signatures.html), and adding in Maven's settings.xml as shown below.
 
 ```
 <profile>
