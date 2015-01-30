@@ -1,0 +1,96 @@
+## Releasing Components to Maven Central
+
+Follow this guide if you would like to release components to [Maven Central](http://search.maven.org/).
+
+### Registering with Sonatype
+
+Sonatype is intermediate repository and 3rd party on which releases are staged and eventually picked up from maven central.
+
+1. [Sign up for an account](https://issues.sonatype.org/secure/Signup!default.jspa)
+2.  Contact an existing team member (jfallows) asking them to give your account permissions
+
+### Setting up your local environment
+
+1. Enable code signing on your local system as documented on [Sonatype](http://central.sonatype.org/pages/apache-maven.html#gpg-signed-components).  Specifically this involves [setting up and configuring GPG](http://central.sonatype.org/pages/working-with-pgp-signatures.html), and adding settings for it in settings.xml in a profile as shown below.
+
+```
+<profile>
+    <id>ossrh</id>
+    <activation>
+        <activeByDefault>true</activeByDefault>
+    </activation>
+    <properties>
+        <gpg.executable>gpg2</gpg.executable>
+        <gpg.passphrase>super_secret_password</gpg.passphrase>
+    </properties>
+</profile>
+```
+2. Add [osshr as a server](http://central.sonatype.org/pages/apache-maven.html#distribution-management-and-authentication) in your settings.xml.  An example is below
+```
+<settings>
+  <servers>
+    <server>
+      <id>ossrh</id>
+      <username>your-jira-id</username>
+      <password>your-jira-pwd</password>
+    </server>
+  </servers>
+</settings>
+```
+
+### Performing a release
+
+Kaazing uses gitflow for its version control and branching model.  To perform a release install the latest version of the [gitflow plugin](https://github.com/petervanderdoes/gitflow).
+
+#### Performing a release from develop
+The following lists and describes the steps of releasing a component "widget" with version "1.0"
+
+```
+# Checkout locally and get relevant branches
+git clone https://github.com/kaazing/widget;
+cd widget;
+git checkout master; git checkout develop;
+
+# Initialize git settings
+git flow init -d
+
+# Start release process
+git flow release start 1.0
+
+# Set version number
+mvn versions:set -DgenerateBackupPoms=false -DnewVersion=1.0
+git commit -a -m "Prepare release 1.0"
+# no merge version number commit to develop
+git checkout develop
+git merge -s ours release/1.0
+git commit
+
+# For long lived release branches do the following
+git push origin develop
+git checkout release/1.0
+git push origin release/1.0
+
+# Perform a release to staging repository
+mvn clean deploy -U -Prelease
+
+# Note, if the release fails you are more than welcome to make fixes on the release branch!  
+# Those changes will get merged back to develop after the release.  Then simply run the 
+# release again
+
+# At this point there will be a staged repo in the [sonatype staging repository|https://oss.sonatype.org/#view-repositories] (credentials required)
+# Please confirm that it contains what is desired, if it does click "release" on the repo. 
+# If not click "drop".  
+
+# Note: clicking "release" on the sonatype repo is a one time thing.  As soon as that is 
+# done you must do the following which closes the release branch
+
+git push origin release/1.0
+git flow release finish -p 1.0
+
+```
+
+
+#### Performing a hotfix release
+```
+TODO
+```
