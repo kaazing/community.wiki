@@ -7,7 +7,7 @@ Follow this guide if you would like to release components to [Maven Central](htt
 Sonatype is intermediate repository and 3rd party on which releases are staged and eventually picked up from maven central.
 
 1. [Sign up for an account](https://issues.sonatype.org/secure/Signup!default.jspa)
-2.  Contact an existing team member (@jfallows) asking them to give your account permissions
+2.  Contact an existing team member (@jfallows) asking them to give your account permissions to release under the "org.kaazing" groupId.
 
 ### Setting up your local environment
 
