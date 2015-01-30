@@ -87,7 +87,7 @@ mvn clean deploy -U -Prelease
 
 Note, if the release fails you are more than welcome to make fixes on the release branch! Those changes will get merged back to develop after the release.  Then simply run the release again
 
-At this point there will be a staged repo in the [sonatype staging repository|https://oss.sonatype.org/#view-repositories] (credentials required).  Please confirm that it contains what is desired, if it does click the "release" button on the repo.  If not click "drop". <strong> Note: clicking "release" on the sonatype repo is a one time thing and as soon as it is done the release branch must be closed!<strong> 
+At this point there will be a staged repo in the [sonatype staging repository](https://oss.sonatype.org/#view-repositories). Please note that credentials are required to login and see the staging repositories.  Please confirm that the staging repository contains what is desired, if it does click the "release" button on the repo.  If not, click "drop". <strong> Note: clicking "release" on the sonatype repo is a one time thing and as soon as it is done the release branch must be closed!<strong> 
 
 Closing the release branch
 
