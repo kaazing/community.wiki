@@ -31,8 +31,8 @@ Sonatype is intermediate repository and 3rd party on which releases are staged a
   <servers>
     <server>
       <id>ossrh</id>
-      <username>your-jira-id</username>
-      <password>your-jira-pwd</password>
+      <username>your-sonatype-id</username>
+      <password>your-sonatype-pwd</password>
     </server>
   </servers>
 </settings>
