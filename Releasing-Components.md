@@ -82,6 +82,7 @@ git push origin release/1.0
 
 Perform a release to staging repository
 ```
+git checkout release/1.0
 mvn clean deploy -U -Prelease
 ```
 
