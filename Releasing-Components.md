@@ -10,9 +10,15 @@ Sonatype is intermediate repository and 3rd party on which releases are staged a
 2.  Contact an existing team member (@dpwspoon) asking them to give your account permissions to release under the "org.kaazing" groupId.
 
 ### Setting up your local environment
+  
+Enable code signing on your local system as documented on [Sonatype](http://central.sonatype.org/pages/apache-maven.html#gpg-signed-components).  Specifically this involves:  
 
-1. Enable code signing on your local system as documented on [Sonatype](http://central.sonatype.org/pages/apache-maven.html#gpg-signed-components).  Specifically this involves [setting up and configuring GPG](http://central.sonatype.org/pages/working-with-pgp-signatures.html), and adding in Maven's settings.xml as shown below.
-
+ * [Installing GPG](https://www.gnupg.org/download): Mac OSX users should use the **MacGPG** installer from `gpgtools` project instead of `GnuPG` installer.
+ * [Generating and Distributing Public Key](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
+   - Generate a Key Pair: `gpg --gen-key`
+   - List Your Public-Key: `gpg2 --list-keys`
+   - Distribute Your Public-Key: `gpg2 --keyserver hkp://pool.sks-keyservers.net --send-keys <key>`
+ * Configuring GPG in Maven's settings.xml as shown below.
 ```
 <profile>
     <id>ossrh</id>
@@ -25,7 +31,7 @@ Sonatype is intermediate repository and 3rd party on which releases are staged a
     </properties>
 </profile>
 ```
-2. Add [osshr as a server](http://central.sonatype.org/pages/apache-maven.html#distribution-management-and-authentication) in your settings.xml.  An example is below
+0. Add [osshr as a server](http://central.sonatype.org/pages/apache-maven.html#distribution-management-and-authentication) in your settings.xml.  An example is below
 ```
 <settings>
   <servers>
