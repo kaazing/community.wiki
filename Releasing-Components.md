@@ -44,7 +44,7 @@ Enable code signing on your local system as documented on [Sonatype](http://cent
 </settings>
 ```
 
-Note: See [encrypting passwords in settings.xml](https://maven.apache.org/guides/mini/guide-encryption.html)
+See [encrypting passwords in settings.xml](https://maven.apache.org/guides/mini/guide-encryption.html)
 
 ### Performing a release
 
