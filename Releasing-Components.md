@@ -75,7 +75,7 @@ Set version number
 ```
 mvn versions:set -DgenerateBackupPoms=false -DnewVersion=1.0
 git commit -a -m "Prepare release 1.0"
-# no merge version number commit to develop
+# now merge version number commit to develop
 git checkout develop
 git merge -s ours release/1.0
 git commit
