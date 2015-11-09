@@ -96,14 +96,7 @@ mvn clean deploy -U -Prelease
 
 Note, if the release fails you are more than welcome to make fixes on the release branch! Those changes will get merged back to develop when closing the release.  Then simply rerun the command.
 
-At this point there will be a staged repo in the [sonatype staging repository](https://oss.sonatype.org/#view-repositories). Please note that credentials are required to login and see the staging repositories.  Please confirm that the staging repository contains what is desired, if it does click the "release" button on the repo.  If not, click "drop". <strong> Note: Clicking the "Release" button for the sonatype repo is a one time thing and as soon as it is done the release branch must be closed!<strong>.
-  
-Here are the steps to release the staged repo:
-
-0. Login to [sonatype](https://oss.sonatype.org/#view-repositories) using your credentials.
-0. Click on **Staging Repositories** tab.
-0. Select the checkbox for the appropriate repo that you would like to release.
-0. Click the **Release** button.
+At this point, the repo will be automatically staged and released. This can be confirmed by checking for the repo  by loading this [page](https://oss.sonatype.org/content/repositories/releases/org/kaazing/) in the browser. <strong>Once confirmed, the release branch must be closed!<strong>.
 
 Here are the steps to close the release branch:
 
