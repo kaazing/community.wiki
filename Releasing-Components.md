@@ -102,7 +102,7 @@ Here are the steps to close the release branch:
 
 ```
 git push origin release/1.0
-git flow release finish -p 1.0
+git flow release finish -p 1.0 -m "1.0"
 ```
 
 
